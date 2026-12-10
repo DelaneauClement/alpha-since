@@ -89,6 +89,12 @@ function W_(w){return P.plan[w-1]}
 function se(w,k){var r=null;W_(w).seances.forEach(function(s){if(s.k===k)r=s});return r}
 function audit(k){var o=['fin','s8','s4','debut'];for(var i=0;i<o.length;i++){var v=S.tests[o[i]]&&parseFloat(S.tests[o[i]][k]);if(v>0)return v}return 0}
 function visee(x){if(!x.pct)return null;var c=audit(x.base);if(!c)return null;var m=c/0.93,r=function(p){return Math.round(m*p/100/2.5)*2.5};return [r(x.pct[0]),r(x.pct[1]),Math.round(m)]}
+var RP=null; // recherche de la charge pour 3 répétitions : {i,kg,prev,n}
+function fr(n){return String(n).replace('.',',')}
+function rampe(x,i){var h='<div class="find">';
+ if(!RP||RP.i!==i)return h+'<p><b>Trouvons ta charge.</b> La séance guidée a besoin de ta charge pour 3 répétitions propres : elle en déduit ton max et tes kilos pour chaque bloc.</p><div class="tin" style="margin:6px 0"><label for="p3'+i+'" style="font-size:14px">Tu la connais ? (kg, barre comprise)</label><input id="p3'+i+'" inputmode="decimal" placeholder="kg"></div><button type="button" class="go" data-p3="'+i+'" style="background:#fff;color:var(--ink)">Calculer mes charges</button><button type="button" class="go" data-ramp="'+i+':go" style="margin-top:6px">Je ne sais pas : la trouver</button></div>';
+ return h+'<p>Palier '+RP.n+' : fais <b>3 répétitions</b> propres avec</p><p class="big">'+fr(RP.kg)+' kg</p><small>Barre comprise (une barre olympique pèse souvent 20 kg). Ces paliers servent aussi d’échauffement.</small><p><b>Comment c’était ?</b></p><div class="row"><button type="button" data-ramp="'+i+':up">Facile</button><button type="button" data-ramp="'+i+':ok">Dur mais propre</button><button type="button" data-ramp="'+i+':ko">Technique dégradée</button></div><small>Facile : on monte d’environ 10 %, après 2 min de repos. Dur mais propre : c’est ta charge. Technique dégradée : on garde le palier d’avant.</small><button type="button" class="go" data-ramp="'+i+':x" style="margin-top:8px;background:#fff;color:var(--ink)">Annuler</button></div>'}
+function garde3(x,kg){S.tests.debut=S.tests.debut||{};S.tests.debut[x.base]=String(kg);RP=null;save()}
 function finProg(){return !suivante()}
 
 /* ---------- audio, vibration, écran allumé ---------- */
@@ -192,7 +198,8 @@ function seance(w,k){
    h+='<div class="set hiit'+(hd?' done':'')+'"><label><input inputmode="decimal" type="number" step="1" min="0" placeholder="kg" aria-label="Charge de la kettlebell" id="kgh'+i+'" value="'+esc(hd?hd[0]:hh?hh.sets[0][0]:'')+'">kg</label><span>'+(hd?'Fait ✓':'Kettlebell')+'</span><button type="button" data-hiit="'+i+'">'+(hd?'Refaire':'Lancer le HIIT')+'</button></div></div>';return}
   var chr=!!(x.sec||x.chrono),sec=chr?secCible(x):0,vis=visee(x);
   h+='<p class="tg">'+x.s+' × '+(chr?dur(sec)+par(x):(x.r[0]===x.r[1]?x.r[0]:x.r[0]+' à '+x.r[1])+' répétitions'+par(x))+(x.tempo?' · tempo '+esc(x.tempo):'')+' · repos '+dur(x.rep)+'</p>';
-  if(x.pct)h+='<p class="adv">'+(vis?'Charge visée : '+String(vis[0]).replace('.',',')+' à '+String(vis[1]).replace('.',',')+' kg ('+x.pct[0]+' à '+x.pct[1]+' % de ton max estimé, '+vis[2]+' kg).':'Charge visée : '+x.pct[0]+' à '+x.pct[1]+' % de ton max. Fais d’abord ton audit de départ : la séance guidée calculera tes kilos.')+'</p>';
+  if(x.pct)h+='<p class="adv">'+(vis?'Charge visée : '+String(vis[0]).replace('.',',')+' à '+String(vis[1]).replace('.',',')+' kg ('+x.pct[0]+' à '+x.pct[1]+' % de ton max estimé, '+vis[2]+' kg).':'Charge visée : '+x.pct[0]+' à '+x.pct[1]+' % de ton max.')+'</p>';
+  if(x.pct&&!vis)h+=rampe(x,i);
   var hi=S.hist[x.e];
   if(cherche(x)&&(!hi||(F&&F.i===i)))h+=panneau(x,i);
   if(hi&&!chr){h+='<p class="last">Dernière fois (semaine '+hi.w+') : '+hi.sets.map(function(z){return (z[0]?z[0]+' kg × ':'')+z[1]}).join(' · ')+'</p>';
@@ -267,6 +274,14 @@ app.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
   else{F.kg=cible;F.n++;chrono({kind:'Repos avant l’essai suivant',name:EX[F.e].n,sec:90,next:'Ensuite : '+cible+' kg',done:function(){}})}
   if(F.ok){S.start=S.start||{};S.start[F.e]=F.kg;save()}
   seance(w8,k8);var e8=document.getElementById('x'+a[0]);if(e8)e8.scrollIntoView({block:'start'})}
+ else if((a=b.getAttribute('data-p3'))!=null){var v3=(document.getElementById('p3'+a).value||'').replace(',','.');if(v3===''||isNaN(v3)||+v3<=0)return;garde3(se(+app.dataset.w,app.dataset.k).items[+a],+v3);seance(+app.dataset.w,app.dataset.k);var e3=document.getElementById('x'+a);if(e3)e3.scrollIntoView({block:'start'})}
+ else if((a=b.getAttribute('data-ramp'))){a=a.split(':');var wr=+app.dataset.w,kr=app.dataset.k,ir=+a[0],xr=se(wr,kr).items[ir],act=a[1];
+  if(act==='go')RP={i:ir,kg:20,prev:0,n:1};
+  else if(act==='x')RP=null;
+  else if(act==='ok')garde3(xr,RP.kg);
+  else if(act==='ko')garde3(xr,RP.prev||RP.kg);
+  else if(act==='up'){RP.prev=RP.kg;RP.kg=RP.kg+Math.max(5,Math.round(RP.kg*0.1/2.5)*2.5);RP.n++;chrono({kind:'Repos avant le palier suivant',name:'Soulevé de terre',sec:120,next:'Ensuite : '+fr(RP.kg)+' kg × 3',done:function(){}})}
+  seance(wr,kr);var er=document.getElementById('x'+ir);if(er)er.scrollIntoView({block:'start'})}
  else if((a=b.getAttribute('data-hiit'))!=null){var wh=+app.dataset.w,kh=app.dataset.k,ih=+a,xh=se(wh,kh).items[ih],H=xh.hiit,kgv=(document.getElementById('kgh'+ih).value||'').replace(',','.'),st=[];
   for(var t=1;t<=H.tours;t++){st.push({go:1,n:EX[H.ex[(t-1)%2]].n,t:t,sec:H.on});if(t<H.tours)st.push({go:0,n:'Repos',t:t,sec:H.off})}
   var run=function(m){if(m>=st.length){var Ch=S.carnet[key(wh,kh)]=S.carnet[key(wh,kh)]||{};Ch[ih]=[[kgv===''?0:+kgv,H.tours]];save();seance(wh,kh);return}
