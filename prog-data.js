@@ -209,11 +209,12 @@ function carPlan(){
 // ---------------------------------------------------------------- Programme Anaïs (12 semaines, 10 décembre 2026)
 // Personnel : pas de carte sur la page Programmes. A force, Z course en zone 2, B résistance et HIIT.
 // Charges du soulevé de terre en % du max estimé à partir de l'audit (charge pour 3 répétitions ÷ 0,93).
+// Pourcentages relevés le 10 décembre : Anaïs fait déjà 6 × 48 kg avec 1 répétition en réserve (max ≈ 58 kg).
 function anaisPlan(){
  const BL=[null,
-  {ph:'Fondation',sdt:[5,[65,75]],row:[10,12],tempo:'1-1-3',bande:'Bande légère',leg:[12,[50,60]],tours:10,on:40},
-  {ph:'Charge',sdt:[4,[75,85]],row:[8,10],tempo:'1-0-4',bande:'Bande moyenne',leg:[10,[55,65]],tours:12,on:40},
-  {ph:'Consolidation',sdt:[3,[80,88]],row:[6,8],tempo:'1-1-3 et 1-0-4 en alternance',bande:'Bande forte',leg:[8,[60,70]],tours:12,on:45}];
+  {ph:'Fondation',sdt:[5,[78,84]],row:[10,12],tempo:'1-1-3',bande:'Bande légère',leg:[12,[50,60]],tours:10,on:40},
+  {ph:'Charge',sdt:[4,[82,88]],row:[8,10],tempo:'1-0-4',bande:'Bande moyenne',leg:[10,[55,65]],tours:12,on:40},
+  {ph:'Consolidation',sdt:[3,[86,92]],row:[6,8],tempo:'1-1-3 et 1-0-4 en alternance',bande:'Bande forte',leg:[8,[60,70]],tours:12,on:45}];
  const Z={k:'Z',t:'Course en zone 2',lab:'Course',sansEchauf:true,items:[{e:'zone2',libre:'35 à 45 minutes à allure de conversation'}]};
  const P=[];
  for(let w=1;w<=12;w++){

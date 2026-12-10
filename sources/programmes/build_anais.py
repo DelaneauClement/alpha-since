@@ -123,7 +123,7 @@ def pages(g):
     rrect(MX, 482, CW, 290, 14, INK)
     text(66, 503, 'Tes blocs', 'Carlito-Bold', 12.5, YEL)
     bx, bw, by = 134, RIGHT - 22 - 134, 527
-    blocs = [('S1-4', 'FONDATION', '65 à 75 %'), ('S5-8', 'CHARGE', '75 à 85 %'), ('S9-12', 'CONSOLIDATION', '80 à 88 %')]
+    blocs = [('S1-4', 'FONDATION', '78 à 84 %'), ('S5-8', 'CHARGE', '82 à 88 %'), ('S9-12', 'CONSOLIDATION', '86 à 92 %')]
     for k, (sw, ph, pc) in enumerate(blocs):
         y = by + k * 52
         text(66, y + 14, sw, 'BS', 15, CREAM)
@@ -144,7 +144,7 @@ def pages(g):
         "Fais vérifier ton geste avant les premières séances lourdes."]) + 8
     y += num_card(y, 2, 'DES CHARGES EN POURCENTAGE', '', [
         "L'audit de départ donne ta charge pour 3 répétitions propres. Ton max estimé, c'est cette charge divisée par 0,93.",
-        "Exemple : 60 kg pour 3 répétitions donne un max d'environ 65 kg. Au bloc 1 (65 à 75 %), tu travailles entre 42 et 48 kg, barre comprise.",
+        "Exemple : 54 kg pour 3 répétitions donne un max d'environ 58 kg. Au bloc 1 (78 à 84 %), tu travailles entre 46 et 48 kg, barre comprise.",
         "Les charges sont arrondies aux 2 kg, le plus petit écart avec une paire de disques de 1 kg. La séance guidée fait le calcul pour toi, et le refait après chaque audit. Pas encore d'audit ? Elle te fait trouver ta charge par paliers, dès ta première séance."]) + 8
     y += num_card(y, 3, 'LE BON EFFORT', '', [
         "En musculation, garde 1 ou 2 répétitions en réserve à la fin de chaque série.",
@@ -277,9 +277,9 @@ def pages(g):
             [b(EX[x['e']]['n']), '%d × %d' % (x['s'], x['r'][0]), '%d à %d %% du max, tempo %s' % (x['pct'][0], x['pct'][1], x['tempo']), dur(x['rep'])],
             ['HIIT box et swing', '%d tours (%d box, %d swing)' % (hx['hiit']['tours'], hx['hiit']['tours'] // 2, hx['hiit']['tours'] // 2), '%d s effort, %d s repos, en alternance' % (hx['hiit']['on'], hx['hiit']['off']), '—']], size=10)
 
-    bloc_page(W1, 'FONDATION', 1, 4, "Apprendre le geste et installer les charges : 4 × 5 au soulevé de terre, entre 65 et 75 % de ton max. <b>Semaine 4 allégée</b> : mêmes charges, une série de moins (3 × 5, rowing et tirage 2 séries, soulevé léger 2 × 12, HIIT 8 tours), puis l'audit.")
-    bloc_page(W5, 'CHARGE', 5, 8, "Plus lourd, moins de répétitions : 4 × 4 entre 75 et 85 %. Le tirage passe au tempo 1-0-4. <b>Semaine 8 allégée</b> puis audit, comme en semaine 4.")
-    bloc_page(W9, 'CONSOLIDATION', 9, 12, "Les charges les plus lourdes du programme : 4 × 3 entre 80 et 88 %. Le tirage alterne les deux tempos, avec la bande la plus forte. <b>Semaine 12</b> : la course, puis l'audit final.")
+    bloc_page(W1, 'FONDATION', 1, 4, "Installer les charges en séries de 5 : 4 × 5 au soulevé de terre, entre 78 et 84 % de ton max. <b>Semaine 4 allégée</b> : mêmes charges, une série de moins (3 × 5, rowing et tirage 2 séries, soulevé léger 2 × 12, HIIT 8 tours), puis l'audit.")
+    bloc_page(W5, 'CHARGE', 5, 8, "Plus lourd, moins de répétitions : 4 × 4 entre 82 et 88 %. Le tirage passe au tempo 1-0-4. <b>Semaine 8 allégée</b> puis audit, comme en semaine 4.")
+    bloc_page(W9, 'CONSOLIDATION', 9, 12, "Les charges les plus lourdes du programme : 4 × 3 entre 86 et 92 %. Le tirage alterne les deux tempos, avec la bande la plus forte. <b>Semaine 12</b> : la course, puis l'audit final.")
 
     # ---------------------------------------------------------- 8 · carnet papier
     new_page('TON CARNET', 'TON CARNET', 'Si tu préfères le papier')
