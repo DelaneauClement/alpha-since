@@ -43,7 +43,16 @@ const EX={
  rowPenche:{n:'Rowing penché',c:['Buste penché à 45°, dos plat, une charge dans chaque main.','Tire les coudes vers les hanches.','Redescends bras tendus.'],r:'Le dos reste plat et immobile pendant toute la série.'},
  devIncl:{n:'Développé incliné',c:['Dos incliné à 30-45° (banc ou coussin calé).','Pousse les haltères au-dessus du haut de la poitrine.','Redescends coudes à 45°.'],r:'Les omoplates restent serrées contre le support.'},
  extTri:{n:'Extension triceps',c:['Un haltère tenu à deux mains au-dessus de la tête.','Plie les coudes pour descendre l’haltère derrière la tête.','Tends les bras sans écarter les coudes.'],r:'Les coudes restent pointés vers l’avant.'},
- chaiseMur:{n:'Chaise contre le mur',c:['Dos au mur, cuisses parallèles au sol, genoux à 90°.','Tiens le plus longtemps possible.'],r:'Le dos reste collé au mur.'}
+ chaiseMur:{n:'Chaise contre le mur',c:['Dos au mur, cuisses parallèles au sol, genoux à 90°.','Tiens le plus longtemps possible.'],r:'Le dos reste collé au mur.'},
+ // Programme Anaïs (10 décembre 2026)
+ sdt:{n:'Soulevé de terre',c:['Pieds largeur de hanches, la barre au-dessus du milieu du pied, tibias presque contre la barre.','Saisis la barre juste à l’extérieur des jambes, dos plat, poitrine sortie, épaules au-dessus de la barre.','Pousse le sol avec les jambes, la barre glisse le long des tibias puis des cuisses ; finis debout en serrant les fessiers.','Redescends en reculant les hanches d’abord, la barre toujours collée aux jambes.'],r:'Le dos reste plat du début à la fin. S’il s’arrondit, la série s’arrête : la technique passe avant la charge.'},
+ sdtLeger:{n:'Soulevé de terre léger',c:['Même geste que le soulevé de terre lourd, avec une charge légère.','Tempo 2-0-2 : 2 secondes pour monter, 2 secondes pour redescendre, sans pause.','On cherche un geste régulier et propre à chaque répétition.'],r:'Toutes les répétitions se ressemblent : même vitesse, même dos plat.'},
+ rowBanc:{n:'Rowing un bras sur banc',c:['Un genou et la main du même côté posés sur le banc, dos plat et parallèle au sol.','L’autre main tient l’haltère bras tendu, sous l’épaule.','Tire l’haltère vers la hanche, coude près du corps, puis redescends en 2 secondes.'],r:'Le buste ne tourne pas : c’est l’omoplate qui se rapproche de la colonne.'},
+ tirageNombril:{n:'Tirage élastique au nombril',c:['Élastique accroché à hauteur de nombril (poteau, espalier, porte fermée), debout ou à genoux, bras tendus.','Tire les mains vers le nombril, coudes le long du corps, omoplates serrées.','Retiens le retour : l’élastique ne doit jamais te ramener, c’est toi qui le laisses revenir lentement.'],r:'Épaules basses, buste immobile. La phase de retour est la plus importante.'},
+ box:{n:'Montée-descente sur box',c:['Face à une box stable de 30 à 40 cm.','Pose le pied entier, monte en poussant dans le talon, redescends sans sauter.','Alterne la jambe qui monte à chaque répétition.'],r:'Le genou suit la direction du pied, le pied entier est posé sur la box.'},
+ swing:{n:'Swing kettlebell',c:['Pieds un peu plus larges que les hanches, kettlebell tenue à deux mains, bras tendus.','Recule les hanches comme au soulevé de terre, la kettlebell passe entre les cuisses.','Projette les hanches vers l’avant : la kettlebell monte à hauteur de poitrine, pas plus haut.'],r:'Ce sont les hanches qui propulsent, pas les bras. Le dos reste plat en bas du mouvement.'},
+ hiit:{n:'HIIT box et swing',c:['40 secondes de montée-descente sur box, 20 secondes de repos.','40 secondes de swing kettlebell, 20 secondes de repos.','C’est un tour. La séance guidée enchaîne les tours et bipe à chaque changement.'],r:'Garde un geste propre jusqu’au dernier tour : si le dos s’arrondit au swing, pose la kettlebell.'},
+ zone2:{n:'Course en zone 2',c:['5 minutes de marche rapide ou de trot très lent pour te mettre en route.','Cours à une allure où tu peux parler par phrases complètes, sans être essoufflée.','5 minutes de marche pour finir, puis étire mollets, cuisses et fessiers.'],r:'Si tu ne peux plus faire une phrase, ralentis, même si c’est en marchant.'}
 };
 
 // ---------------------------------------------------------------- outils de construction
@@ -196,8 +205,48 @@ function carPlan(){
  return P;
 }
 
+
+// ---------------------------------------------------------------- Programme Anaïs (12 semaines, 10 décembre 2026)
+// Personnel : pas de carte sur la page Programmes. A force, Z course en zone 2, B résistance et HIIT.
+// Charges du soulevé de terre en % du max estimé à partir de l'audit (charge pour 3 répétitions ÷ 0,93).
+function anaisPlan(){
+ const BL=[null,
+  {ph:'Fondation',sdt:[5,[65,75]],row:[10,12],tempo:'1-1-3',bande:'Bande légère',leg:[12,[50,60]],tours:6},
+  {ph:'Charge',sdt:[4,[75,85]],row:[8,10],tempo:'1-0-4',bande:'Bande moyenne',leg:[10,[55,65]],tours:7},
+  {ph:'Consolidation',sdt:[3,[80,88]],row:[6,8],tempo:'1-1-3 et 1-0-4 en alternance',bande:'Bande forte',leg:[8,[60,70]],tours:8}];
+ const Z={k:'Z',t:'Course en zone 2',lab:'Course',sansEchauf:true,items:[{e:'zone2',libre:'35 à 45 minutes à allure de conversation'}]};
+ const P=[];
+ for(let w=1;w<=12;w++){
+  const n=w<=4?1:w<=8?2:3,x=BL[n],dech=w%4===0;
+  const A={k:'A',t:'Force',lab:'Séance A',items:[
+   {e:'sdt',s:dech?3:4,r:[x.sdt[0],x.sdt[0]],rep:180,ch:true,pct:x.sdt[1],base:'sdt3',m:'Barre au sol'},
+   {e:'rowBanc',s:dech?2:3,r:x.row,rep:90,ch:true,par:'bras',m:'Haltère, appui sur le banc'},
+   {e:'tirageNombril',s:dech?2:3,r:[8,8],rep:90,bande:true,tempo:x.tempo,m:x.bande}]};
+  const B={k:'B',t:'Résistance et HIIT',lab:'Séance B',items:[
+   {e:'sdtLeger',s:dech?2:3,r:[x.leg[0],x.leg[0]],rep:60,ch:true,pct:x.leg[1],base:'sdt3',tempo:'2-0-2',m:'Barre au sol'},
+   {e:'hiit',hiit:{tours:dech?4:x.tours,on:40,off:20,ex:['box','swing']},ch:true,rep:0,m:'Box de 30 à 40 cm, kettlebell'}]};
+  if(dech){const note='Semaine allégée : mêmes charges, moins de séries. Puis l’audit.';A.note=note;B.note=note}
+  if(w===5||w===9){const note='Nouveau bloc : les pourcentages montent. La séance guidée recalcule tes charges avec ton dernier audit.';A.note=note;B.note=note}
+  if(w===12){P.push({w:12,phase:'Bilan',rir:'—',seances:[Object.assign({},Z),{k:'T',t:'Audit final',lab:'Audit final',test:true,q:'fin',items:[]}]});continue}
+  const se=[A,Object.assign({},Z),B];
+  if(dech)se.push({k:'T',t:'Audit de la semaine '+w,lab:'Audit',test:true,q:'s'+w,items:[]});
+  P.push({w:w,phase:x.ph+(dech?' · allégée et audit':''),rir:'1 à 2',seances:se});
+ }
+ return P;
+}
+
 // ---------------------------------------------------------------- les trois programmes
 const PROGS=[
+ {slug:'anais',jeton:'k4n8a2vd',titre:'Programme Anaïs',court:'PROGRAMME ANAÏS',fem:true,perso:true,semaines:12,
+  accroche:'12 semaines autour du soulevé de terre : une chaîne postérieure solide, du haut du dos aux talons, et du souffle en plus.',
+  rythme:'3 séances par semaine : A force, course en zone 2, B résistance et HIIT',materiel:'Une barre et des disques, un haltère, un banc, des élastiques de plusieurs résistances (Decathlon), une box de 30 à 40 cm, une kettlebell.',
+  tests:[{k:'sdt3',n:'Soulevé de terre : charge pour 3 répétitions propres',u:'kg'},{k:'tirage',n:'Tirage élastique au nombril : répétitions propres (note la bande)',u:'rép.'},{k:'planche',n:'Planche',u:'s'},{k:'z2',n:'Course de 20 min en zone 2 : fréquence cardiaque moyenne (si montre)',u:'bpm'},{k:'mobil',n:'Mobilité : squat profond et charnière, bâton sur la nuque (OK ou gêne)',u:'note'}],
+  testNote:'Soulevé de terre : après l’échauffement, monte par paliers d’environ 10 % jusqu’à la charge que tu soulèves 3 fois proprement. Tirage : bande la plus légère, tempo 2-0-2, arrêt à la première perte de technique. Course : 20 minutes en pouvant parler par phrases.',
+  echauffement:['Échelle d’agilité (3 à 4 m) : pas simples, pas croisés, montées de genoux, talons-fesses, pas latéraux, 2 allers-retours chacun','Athlétisme sur la longueur de l’échelle : A-skip, B-skip, petits pas bondis, 3 passages','Gainage court : planche 3 × 20 s, dead bug 2 × 8 et bird dog 2 × 8 par côté','Montée sur la charge : 10 charnières à vide, puis 1 série à 50 % et 1 à 70 % de ta charge du jour'],
+  calme:['2 minutes de marche','Ischios et fessiers, 30 s par côté','Fléchisseurs de hanche en fente, 30 s par côté','Posture de l’enfant, 1 min','5 respirations lentes, allongée'],
+  suite:'Et après ? Un nouveau cycle de 12 semaines, en partant de ton audit final.',
+  reprise:[[14,0,'La semaine où tu t’es arrêtée · −10 % la première séance'],[42,2,'2 semaines en arrière · −15 à 20 %'],[84,-2,'Début du bloc où tu étais · refais l’audit du soulevé de terre'],[9999,-1,'Semaine 1, après un nouvel audit de départ']],
+  plan:anaisPlan()},
  {slug:'sy-remettre',jeton:'r6m2pq8w',titre:'S’y remettre en 6 semaines',court:'S’Y REMETTRE',semaines:6,
   accroche:'6 semaines pour reprendre sans se blesser : un test fixe ton point de départ, puis tu passes du poids du corps aux premières charges.',
   rythme:'2 séances de 30 à 35 min par semaine, une 3e facultative dès la semaine 3',materiel:'Une chaise solide, un sac à dos à charger, un tapis. Au niveau Confirmé, des haltères réglables.',

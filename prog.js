@@ -1,6 +1,7 @@
 const fs=require('fs');
 // Séance guidée des programmes de force (26 novembre 2026) : S'y remettre en 6 semaines, Tonicité & fermeté,
-// Force & carrure. Une page par programme, à une adresse non listée (jeton), « noindex », absente du plan du site.
+// Force & carrure, et le programme personnel d’Anaïs (10 décembre 2026 : HIIT enchaîné, charge visée en % du max
+// estimé, audits des semaines 4, 8 et 12). Une page par programme, à une adresse non listée (jeton), « noindex », absente du plan du site.
 // Le carnet (charges, répétitions, dates) reste dans le navigateur ; la sauvegarde en ligne par lien personnel
 // viendra avec la vente. Les données sont dans prog-data.js, partagé avec les PDF.
 const {EX,PROGS}=require('./prog-data.js');
@@ -44,6 +45,7 @@ h1{font-size:36px;margin:6px 0 8px}h2{font-size:23px;margin:26px 0 10px}h3{font-
 .vers button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .set{display:grid;grid-template-columns:24px 1fr 1fr 58px;gap:8px;align-items:center;margin:6px 0}
 .set.chr{grid-template-columns:28px 1fr 120px}
+.set.hiit{grid-template-columns:110px 1fr 130px}
 .set i{font-style:normal;font-weight:700;color:var(--olive)}
 .set label{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--olive)}
 .set input{width:100%;min-width:0;border:1px solid var(--sand);border-radius:10px;padding:9px 8px;font-size:18px;background:#fff;color:var(--ink)}
@@ -85,6 +87,8 @@ function pause(){var t=dernier();return t<1e12?0:Math.floor((Date.now()-t)/864e5
 var vue=null;function hash(h){vue=h?'#'+h:'';if(location.hash!==vue&&!(vue===''&&location.hash==='#'))location.hash=h}
 function W_(w){return P.plan[w-1]}
 function se(w,k){var r=null;W_(w).seances.forEach(function(s){if(s.k===k)r=s});return r}
+function audit(k){var o=['fin','s8','s4','debut'];for(var i=0;i<o.length;i++){var v=S.tests[o[i]]&&parseFloat(S.tests[o[i]][k]);if(v>0)return v}return 0}
+function visee(x){if(!x.pct)return null;var c=audit(x.base);if(!c)return null;var m=c/0.93,r=function(p){return Math.round(m*p/100/2.5)*2.5};return [r(x.pct[0]),r(x.pct[1]),Math.round(m)]}
 function finProg(){return !suivante()}
 
 /* ---------- audio, vibration, écran allumé ---------- */
@@ -111,7 +115,7 @@ function stopChrono(){if(tm){clearInterval(tm);tm=null}var el=document.getElemen
 
 /* ---------- trouver sa charge ---------- */
 var DEP={squat:[4,8,'un haltère'],squatGob:[4,8,'un haltère'],pont:[4,8,'sur les hanches'],hipThrust:[6,12,'sur les hanches'],hipThrust1:[2,4,'sur les hanches'],pontExplo:[4,8,'sur les hanches'],
- sdtr:[3,6,'par main'],sdtr1:[3,5,'un haltère'],rowing:[4,8,'un haltère'],rowPenche:[3,6,'par main'],devEp:[2,4,'par main'],devMil:[3,6,'par main'],devCouche:[4,8,'par main'],devIncl:[3,6,'par main'],
+ sdtr:[3,6,'par main'],sdtr1:[3,5,'un haltère'],rowing:[4,8,'un haltère'],rowBanc:[5,10,'un haltère'],rowPenche:[3,6,'par main'],devEp:[2,4,'par main'],devMil:[3,6,'par main'],devCouche:[4,8,'par main'],devIncl:[3,6,'par main'],
  fente:[2,4,'par main'],bulgare:[2,4,'par main'],stepUp:[2,4,'par main'],marche:[2,4,'par main'],elevLat:[1,2,'par main'],curl:[3,5,'par main'],extTri:[3,6,'un haltère']};
 var F=null; // essai en cours : {i,e,kg,n}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -150,17 +154,17 @@ function home(){
  if(P.entree){h+='<div class="box"><b>Avant de commencer</b>';P.entree.forEach(function(t){h+='<p>'+esc(t.n)+' : <b>'+esc(t.s)+'</b></p>'});h+='<p>'+esc(P.regleNiveau)+'</p></div>'}
  if(P.lieux){h+='<h2>Où t’entraînes-tu ?</h2><div class="seg"><button type="button" data-lieu="maison" aria-pressed="'+(S.cfg.lieu==='maison')+'"><b>À la maison</b><span>Haltères et matériel simple</span></button><button type="button" data-lieu="salle" aria-pressed="'+(S.cfg.lieu==='salle')+'"><b>En salle</b><span>Barres, machines, poulies</span></button></div>'}
  var nd=0;for(var k in S.tests.debut)if(S.tests.debut[k]!=='')nd++;
- h+='<button type="button" class="btn-o" data-tests="debut">'+(nd?'Tes repères de départ ✓ ('+nd+'/'+P.tests.length+')':'Tes repères de départ : à faire avant la semaine 1')+'</button>';
+ h+='<button type="button" class="btn-o" data-tests="debut">'+(nd?(P.testNote?'Ton audit de départ':'Tes repères de départ')+' ✓ ('+nd+'/'+P.tests.length+')':(P.testNote?'Ton audit de départ':'Tes repères de départ')+' : à faire avant la semaine 1')+'</button>';
  var p=pause();
  if(p>=8&&n&&dernier()){var r=null;for(var i=0;i<P.reprise.length;i++)if(p<=P.reprise[i][0]){r=P.reprise[i];break}
   var x=r[1]===0?cw:r[1]>0?Math.max(1,cw-r[1]):r[1]===-2?W_(cw).debutPhase:1;
   h+='<div class="box"><b>Pause de '+p+' jours : tu n’es pas reparti'+(P.fem?'e':'')+' de zéro.</b><p>La force se garde bien deux à trois semaines, puis baisse, et se reprend plus vite qu’elle ne s’est construite. Où reprendre : '+esc(r[2])+'.</p><button type="button" class="btn-y" data-reprise="'+x+'" data-regle="'+P.reprise.indexOf(r)+'">Reprendre à la semaine '+x+'</button><p class="muted" style="color:var(--sand)">Une blessure ou une maladie ? Avis médical d’abord, puis reprends une semaine plus tôt.</p></div>'}
  if(S.reduc){h+='<div class="box"><b>Reprise :</b> '+esc(S.reduc)+'</div>'}
- if(n){var s=se(n[0],n[1]);h+='<button type="button" class="btn-y" data-seance="'+n[0]+':'+n[1]+'">Semaine '+n[0]+' · '+(s.test?'Tests':'Séance '+esc(n[1]))+'</button>'}
+ if(n){var s=se(n[0],n[1]);h+='<button type="button" class="btn-y" data-seance="'+n[0]+':'+n[1]+'">Semaine '+n[0]+' · '+(s.lab?esc(s.lab):s.test?'Tests':'Séance '+esc(n[1]))+'</button>'}
  else h+='<button type="button" class="btn-y" data-bilan="1">Ton bilan de fin</button>';
  h+='<h2>Tes semaines</h2>';
  P.plan.forEach(function(W){h+='<div class="wk'+(W.w===cw&&n?' cur':'')+'"><p><b>Semaine '+W.w+'</b> · '+esc(W.phase)+(W.rir&&W.rir!=='—'?' · réserve '+esc(W.rir):'')+'</p><div class="ses">';
-  W.seances.forEach(function(s){var kk=key(W.w,s.k),c=S.faits[kk]?'ok':(n&&n[0]===W.w&&n[1]===s.k?'now':'');h+='<button type="button" class="'+c+(s.fac?' fac':'')+'" data-seance="'+W.w+':'+s.k+'">'+(S.faits[kk]?'✓ ':'')+(s.test?'Tests':esc(s.k))+(s.fac?' (facultative)':'')+'</button>'});
+  W.seances.forEach(function(s){var kk=key(W.w,s.k),c=S.faits[kk]?'ok':(n&&n[0]===W.w&&n[1]===s.k?'now':'');h+='<button type="button" class="'+c+(s.fac?' fac':'')+'" data-seance="'+W.w+':'+s.k+'">'+(S.faits[kk]?'✓ ':'')+(s.lab?esc(s.lab):s.test?'Tests':esc(s.k))+(s.fac?' (facultative)':'')+'</button>'});
   h+='</div></div>'});
  if(dernier())h+='<button type="button" class="btn-o" data-bilan="1">Où j’en suis : mon parcours</button>';
  h+='<a class="btn-o" href="/docs/'+esc(D.pdf)+'" download>Télécharger le PDF du programme</a>';
@@ -171,30 +175,35 @@ function home(){
 function seance(w,k){
  var s=se(w,k);if(!s){home();return}
  hash('s'+w+'-'+k);
- if(s.test){tests('fin',w,k);return}
+ if(s.test){tests(s.q||'fin',w,k);return}
  var W=W_(w),kk=key(w,k),C=S.carnet[kk]=S.carnet[kk]||{};
- var h='<button type="button" class="back" data-home="1">← Mes semaines</button><h1>Semaine '+w+' · Séance '+esc(k)+'</h1><p class="lead"><b>'+esc(s.t)+'</b><br><span class="muted">'+esc(W.phase)+(W.rir&&W.rir!=='—'?' · garde '+esc(W.rir)+' répétitions en réserve':'')+'</span></p>';
+ var h='<button type="button" class="back" data-home="1">← Mes semaines</button><h1>Semaine '+w+' · '+(s.lab?esc(s.lab):'Séance '+esc(k))+'</h1><p class="lead"><b>'+esc(s.t)+'</b><br><span class="muted">'+esc(W.phase)+(W.rir&&W.rir!=='—'?' · garde '+esc(W.rir)+' répétitions en réserve':'')+'</span></p>';
  if(s.note)h+='<div class="box">'+esc(s.note)+'</div>';
  if(S.reduc)h+='<div class="box"><b>Reprise :</b> '+esc(S.reduc)+'</div>';
- h+='<details class="ex"><summary><b>Échauffement</b></summary><ul class="list">'+P.echauffement.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>';
+ if(!s.sansEchauf)h+='<details class="ex"><summary><b>Échauffement</b></summary><ul class="list">'+P.echauffement.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>';
  s.items.forEach(function(x,i){var e=EX[x.e];h+='<div class="ex" id="x'+i+'"><h3>'+esc(e.n)+(x.fac?' <span class="muted">(facultatif)</span>':'')+'</h3>';
   var v=nomVersion(x);if(v)h+='<p class="v">'+esc(v)+'</p>';
   if(x.v){h+='<div class="vers">';['Départ','Interm.','Confirmé'].forEach(function(l,j){h+='<button type="button" data-ver="'+x.e+':'+j+'" aria-pressed="'+(verIdx(x)===j)+'">'+l+'</button>'});h+='</div>'}
   h+='<details><summary>Comment faire</summary><ul class="list">'+e.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul><p><b>Repère :</b> '+esc(e.r)+'</p></details>';
   if(x.libre){var d=C[i]&&C[i][0];h+='<p class="tg">'+esc(x.libre)+'</p><div class="set chr'+(d?' done':'')+'"><i>✓</i><span>'+(d?'Fait':'À faire')+'</span><button type="button" data-libre="'+i+'">'+(d?'Fait ✓':'C’est fait')+'</button></div></div>';return}
-  var chr=!!(x.sec||x.chrono),sec=chr?secCible(x):0;
-  h+='<p class="tg">'+x.s+' × '+(chr?dur(sec)+par(x):(x.r[0]===x.r[1]?x.r[0]:x.r[0]+' à '+x.r[1])+' répétitions'+par(x))+' · repos '+dur(x.rep)+'</p>';
+  if(x.hiit){var H=x.hiit,hd=C[i]&&C[i][0],hh=S.hist[x.e];
+   h+='<p class="tg">'+H.tours+' tours : '+H.on+' s '+esc(EX[H.ex[0]].n.toLowerCase())+', '+H.off+' s de repos, '+H.on+' s '+esc(EX[H.ex[1]].n.toLowerCase())+', '+H.off+' s de repos</p>';
+   if(hh)h+='<p class="last">Dernière fois (semaine '+hh.w+') : '+hh.sets[0][1]+' tours, kettlebell '+hh.sets[0][0]+' kg</p>';
+   h+='<div class="set hiit'+(hd?' done':'')+'"><label><input inputmode="decimal" type="number" step="1" min="0" placeholder="kg" aria-label="Charge de la kettlebell" id="kgh'+i+'" value="'+esc(hd?hd[0]:hh?hh.sets[0][0]:'')+'">kg</label><span>'+(hd?'Fait ✓':'Kettlebell')+'</span><button type="button" data-hiit="'+i+'">'+(hd?'Refaire':'Lancer le HIIT')+'</button></div></div>';return}
+  var chr=!!(x.sec||x.chrono),sec=chr?secCible(x):0,vis=visee(x);
+  h+='<p class="tg">'+x.s+' × '+(chr?dur(sec)+par(x):(x.r[0]===x.r[1]?x.r[0]:x.r[0]+' à '+x.r[1])+' répétitions'+par(x))+(x.tempo?' · tempo '+esc(x.tempo):'')+' · repos '+dur(x.rep)+'</p>';
+  if(x.pct)h+='<p class="adv">'+(vis?'Charge visée : '+String(vis[0]).replace('.',',')+' à '+String(vis[1]).replace('.',',')+' kg ('+x.pct[0]+' à '+x.pct[1]+' % de ton max estimé, '+vis[2]+' kg).':'Charge visée : '+x.pct[0]+' à '+x.pct[1]+' % de ton max. Fais d’abord ton audit de départ : la séance guidée calculera tes kilos.')+'</p>';
   var hi=S.hist[x.e];
   if(cherche(x)&&(!hi||(F&&F.i===i)))h+=panneau(x,i);
   if(hi&&!chr){h+='<p class="last">Dernière fois (semaine '+hi.w+') : '+hi.sets.map(function(z){return (z[0]?z[0]+' kg × ':'')+z[1]}).join(' · ')+'</p>';
    var top=hi.sets.length>=x.s&&hi.sets.every(function(z){return +z[1]>=x.r[1]});
-   h+='<p class="adv">'+(top?'Haut de la fourchette atteint : monte d’un cran (+1 à 2 kg, ou la version suivante), et repars du bas.':'Même charge : vise une répétition de plus que la dernière fois.')+'</p>'}
+   if(!x.pct)h+='<p class="adv">'+(top?'Haut de la fourchette atteint : monte d’un cran (+1 à 2 kg, ou la version suivante), et repars du bas.':'Même charge : vise une répétition de plus que la dernière fois.')+'</p>'}
   for(var j=0;j<x.s;j++){var z=(C[i]||[])[j],done=!!z;
    if(chr)h+='<div class="set chr'+(done?' done':'')+'"><i>'+(j+1)+'</i><span>'+(done?'Fait':dur(sec)+(x.par==='côté'?' × 2 côtés':''))+'</span><button type="button" data-chr="'+i+':'+j+'">'+(done?'Refaire':'Lancer')+'</button></div>';
-   else{var kg=done?z[0]:(hi&&hi.sets[j]?hi.sets[j][0]:(hi&&hi.sets[0]?hi.sets[0][0]:(S.start&&S.start[x.e]||'')));
-    h+='<div class="set'+(done?' done':'')+'"><i>'+(j+1)+'</i>'+(x.ch?'<label><input inputmode="decimal" type="number" step="0.5" min="0" placeholder="kg" aria-label="Charge série '+(j+1)+'" id="kg'+i+'_'+j+'" value="'+esc(kg)+'">kg</label>':'<span class="muted">poids du corps</span>')+'<label><input inputmode="numeric" type="number" min="0" placeholder="rép." aria-label="Répétitions série '+(j+1)+'" id="rp'+i+'_'+j+'" value="'+esc(done?z[1]:'')+'">rép.</label><button type="button" data-set="'+i+':'+j+'">'+(done?'✓':'OK')+'</button></div>'}}
+   else{var kg=done?z[0]:vis?vis[0]:(hi&&hi.sets[j]?hi.sets[j][0]:(hi&&hi.sets[0]?hi.sets[0][0]:(S.start&&S.start[x.e]||'')));
+    h+='<div class="set'+(done?' done':'')+'"><i>'+(j+1)+'</i>'+(x.ch?'<label><input inputmode="decimal" type="number" step="0.5" min="0" placeholder="kg" aria-label="Charge série '+(j+1)+'" id="kg'+i+'_'+j+'" value="'+esc(kg)+'">kg</label>':'<span class="muted">'+(x.bande?'élastique':'poids du corps')+'</span>')+'<label><input inputmode="numeric" type="number" min="0" placeholder="rép." aria-label="Répétitions série '+(j+1)+'" id="rp'+i+'_'+j+'" value="'+esc(done?z[1]:'')+'">rép.</label><button type="button" data-set="'+i+':'+j+'">'+(done?'✓':'OK')+'</button></div>'}}
   h+='</div>'});
- h+='<details class="ex"><summary><b>Retour au calme</b></summary><ul class="list">'+P.calme.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>';
+ if(!s.sansEchauf)h+='<details class="ex"><summary><b>Retour au calme</b></summary><ul class="list">'+P.calme.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>';
  h+='<button type="button" class="btn-y" data-fin="'+w+':'+k+'">'+(S.faits[kk]?'Séance enregistrée ✓':'Séance terminée')+'</button>';
  app.innerHTML=h;window.scrollTo(0,0);app.dataset.w=w;app.dataset.k=k}
 
@@ -210,11 +219,12 @@ function noter(w,k){var kk=key(w,k),p=pause(),t=Date.now();if(S.pnote){S.pnote=0
 
 /* ---------- tests ---------- */
 function tests(q,w,k){
- var h='<button type="button" class="back" data-home="1">← Mes semaines</button><h1>'+(q==='debut'?'Tes repères de départ':'Les tests de fin')+'</h1>';
+ var h='<button type="button" class="back" data-home="1">← Mes semaines</button><h1>'+(q==='debut'?(P.testNote?'Ton audit de départ':'Tes repères de départ'):q==='fin'?(P.testNote?'Ton audit final':'Les tests de fin'):'Audit de la semaine '+q.slice(1))+'</h1>';
  h+='<p class="lead">'+(q==='debut'?'Avant la semaine 1. Échauffe-toi 10 minutes, 2 minutes de repos entre chaque test. Note ce que tu fais proprement : c’est ton point de comparaison.':'Les mêmes tests qu’au départ, dans les mêmes conditions. Compare : c’est la preuve de ton progrès.')+'</p>';
+ if(P.testNote)h+='<div class="box">'+esc(P.testNote)+'</div>'+(q!=='debut'?'<p class="muted">Si rien n’a progressé depuis le dernier audit : baisse le volume de 20 %, change le tempo du tirage, puis refais l’audit. Une douleur lombaire ou une perte de technique arrête la série.</p>':'');
  if(P.slug==='force-carrure'&&q==='fin')h+='<p class="muted">Deux séances séparées de 48 h : tractions, pompes, planche et mesures, puis les charges pour 8 répétitions.</p>';
  P.tests.forEach(function(t){var v=(S.tests[q]||{})[t.k],d=(S.tests.debut0||S.tests.debut||{})[t.k];
-  h+='<div class="tin"><label for="t_'+t.k+'">'+esc(t.n)+(q==='fin'&&d?' <span class="muted">(départ : '+esc(d)+' '+esc(t.u)+')</span>':'')+'</label><input id="t_'+t.k+'" inputmode="decimal" placeholder="'+esc(t.u)+'" value="'+esc(v==null?'':v)+'"></div>'});
+  h+='<div class="tin"><label for="t_'+t.k+'">'+esc(t.n)+(q!=='debut'&&d?' <span class="muted">(départ : '+esc(d)+' '+esc(t.u)+')</span>':'')+'</label><input id="t_'+t.k+'" inputmode="decimal" placeholder="'+esc(t.u)+'" value="'+esc(v==null?'':v)+'"></div>'});
  h+='<button type="button" class="btn-y" data-savetests="'+q+(w?':'+w+':'+k:'')+'">Enregistrer</button>';
  app.innerHTML=h;window.scrollTo(0,0)}
 
@@ -257,6 +267,11 @@ app.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
   else{F.kg=cible;F.n++;chrono({kind:'Repos avant l’essai suivant',name:EX[F.e].n,sec:90,next:'Ensuite : '+cible+' kg',done:function(){}})}
   if(F.ok){S.start=S.start||{};S.start[F.e]=F.kg;save()}
   seance(w8,k8);var e8=document.getElementById('x'+a[0]);if(e8)e8.scrollIntoView({block:'start'})}
+ else if((a=b.getAttribute('data-hiit'))!=null){var wh=+app.dataset.w,kh=app.dataset.k,ih=+a,xh=se(wh,kh).items[ih],H=xh.hiit,kgv=(document.getElementById('kgh'+ih).value||'').replace(',','.'),st=[];
+  for(var t=1;t<=H.tours;t++)for(var q2=0;q2<2;q2++){st.push({go:1,n:EX[H.ex[q2]].n,t:t,sec:H.on});if(!(t===H.tours&&q2===1))st.push({go:0,n:'Repos',t:t,sec:H.off})}
+  var run=function(m){if(m>=st.length){var Ch=S.carnet[key(wh,kh)]=S.carnet[key(wh,kh)]||{};Ch[ih]=[[kgv===''?0:+kgv,H.tours]];save();seance(wh,kh);return}
+   var z2=st[m],nx=st[m+1];chrono({kind:z2.go?'Tour '+z2.t+' sur '+H.tours:'Repos',name:z2.n,sec:z2.sec,go:!!z2.go,next:nx?'Ensuite : '+nx.n:'Dernier effort !',done:function(){run(m+1)}})};
+  run(0)}
  else if((a=b.getAttribute('data-libre'))!=null){var w3=+app.dataset.w,k3=app.dataset.k,C3=S.carnet[key(w3,k3)]=S.carnet[key(w3,k3)]||{};C3[a]=C3[a]&&C3[a][0]?[]:[1];save();seance(w3,k3)}
  else if((a=b.getAttribute('data-fin'))){a=a.split(':');if(!S.faits[key(+a[0],a[1])])noter(+a[0],a[1]);home()}
  else if((a=b.getAttribute('data-savetests'))){a=a.split(':');var q=a[0],o={};P.tests.forEach(function(t){o[t.k]=document.getElementById('t_'+t.k).value.trim().replace(',','.')});S.tests[q]=o;
@@ -272,7 +287,7 @@ var m=location.hash.match(/^#s(\d+)-(\w+)$/);if(m)seance(+m[1],m[2]);else if(loc
 `;
 
 function page(p){
- const ex={};p.plan.forEach(W=>W.seances.forEach(s=>s.items.forEach(x=>{ex[x.e]=EX[x.e]})));
+ const ex={};p.plan.forEach(W=>W.seances.forEach(s=>s.items.forEach(x=>{ex[x.e]=EX[x.e];(x.hiit?x.hiit.ex:[]).forEach(e=>{ex[e]=EX[e]})})));
  const data=JSON.stringify({p:p,ex:ex,pdf:pdf(p)}).replace(/</g,'\\u003c');
  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12110C">
