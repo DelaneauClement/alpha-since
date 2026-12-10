@@ -144,8 +144,8 @@ def pages(g):
         "Fais vérifier ton geste avant les premières séances lourdes."]) + 8
     y += num_card(y, 2, 'DES CHARGES EN POURCENTAGE', '', [
         "L'audit de départ donne ta charge pour 3 répétitions propres. Ton max estimé, c'est cette charge divisée par 0,93.",
-        "Exemple : 60 kg pour 3 répétitions donne un max d'environ 65 kg. Au bloc 1 (65 à 75 %), tu travailles entre 42,5 et 47,5 kg.",
-        "La séance guidée fait le calcul pour toi, et le refait après chaque audit. Pas encore d'audit ? Elle te fait trouver ta charge par paliers, dès ta première séance."]) + 8
+        "Exemple : 60 kg pour 3 répétitions donne un max d'environ 65 kg. Au bloc 1 (65 à 75 %), tu travailles entre 42 et 48 kg, barre comprise.",
+        "Les charges sont arrondies aux 2 kg, le plus petit écart avec une paire de disques de 1 kg. La séance guidée fait le calcul pour toi, et le refait après chaque audit. Pas encore d'audit ? Elle te fait trouver ta charge par paliers, dès ta première séance."]) + 8
     y += num_card(y, 3, 'LE BON EFFORT', '', [
         "En musculation, garde 1 ou 2 répétitions en réserve à la fin de chaque série.",
         "En course zone 2, tu dois pouvoir parler par phrases. Sinon, ralentis, même en marchant."]) + 14
