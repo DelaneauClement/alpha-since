@@ -51,7 +51,7 @@ const EX={
  tirageNombril:{n:'Tirage élastique au nombril',c:['Élastique accroché à hauteur de nombril (poteau, espalier, porte fermée), debout ou à genoux, bras tendus.','Tire les mains vers le nombril, coudes le long du corps, omoplates serrées.','Retiens le retour : l’élastique ne doit jamais te ramener, c’est toi qui le laisses revenir lentement.'],r:'Épaules basses, buste immobile. La phase de retour est la plus importante.'},
  box:{n:'Montée-descente sur box',c:['Face à une box stable de 30 à 40 cm.','Pose le pied entier, monte en poussant dans le talon, redescends sans sauter.','Alterne la jambe qui monte à chaque répétition.'],r:'Le genou suit la direction du pied, le pied entier est posé sur la box.'},
  swing:{n:'Swing kettlebell',c:['Pieds un peu plus larges que les hanches, kettlebell tenue à deux mains, bras tendus.','Recule les hanches comme au soulevé de terre, la kettlebell passe entre les cuisses.','Projette les hanches vers l’avant : la kettlebell monte à hauteur de poitrine, pas plus haut.'],r:'Ce sont les hanches qui propulsent, pas les bras. Le dos reste plat en bas du mouvement.'},
- hiit:{n:'HIIT box et swing',c:['40 secondes de montée-descente sur box, 20 secondes de repos.','40 secondes de swing kettlebell, 20 secondes de repos.','C’est un tour. La séance guidée enchaîne les tours et bipe à chaque changement.'],r:'Garde un geste propre jusqu’au dernier tour : si le dos s’arrondit au swing, pose la kettlebell.'},
+ hiit:{n:'HIIT box et swing',c:['Un tour, c’est un effort : 40 secondes de travail, puis 20 secondes de repos (45 et 15 au bloc 3).','Les tours alternent : box, swing, box, swing…','La séance guidée enchaîne les tours et bipe à chaque changement.'],r:'Garde un geste propre jusqu’au dernier tour : si le dos s’arrondit au swing, pose la kettlebell.'},
  zone2:{n:'Course en zone 2',c:['5 minutes de marche rapide ou de trot très lent pour te mettre en route.','Cours à une allure où tu peux parler par phrases complètes, sans être essoufflée.','5 minutes de marche pour finir, puis étire mollets, cuisses et fessiers.'],r:'Si tu ne peux plus faire une phrase, ralentis, même si c’est en marchant.'}
 };
 
@@ -211,9 +211,9 @@ function carPlan(){
 // Charges du soulevé de terre en % du max estimé à partir de l'audit (charge pour 3 répétitions ÷ 0,93).
 function anaisPlan(){
  const BL=[null,
-  {ph:'Fondation',sdt:[5,[65,75]],row:[10,12],tempo:'1-1-3',bande:'Bande légère',leg:[12,[50,60]],tours:6},
-  {ph:'Charge',sdt:[4,[75,85]],row:[8,10],tempo:'1-0-4',bande:'Bande moyenne',leg:[10,[55,65]],tours:7},
-  {ph:'Consolidation',sdt:[3,[80,88]],row:[6,8],tempo:'1-1-3 et 1-0-4 en alternance',bande:'Bande forte',leg:[8,[60,70]],tours:8}];
+  {ph:'Fondation',sdt:[5,[65,75]],row:[10,12],tempo:'1-1-3',bande:'Bande légère',leg:[12,[50,60]],tours:10,on:40},
+  {ph:'Charge',sdt:[4,[75,85]],row:[8,10],tempo:'1-0-4',bande:'Bande moyenne',leg:[10,[55,65]],tours:12,on:40},
+  {ph:'Consolidation',sdt:[3,[80,88]],row:[6,8],tempo:'1-1-3 et 1-0-4 en alternance',bande:'Bande forte',leg:[8,[60,70]],tours:12,on:45}];
  const Z={k:'Z',t:'Course en zone 2',lab:'Course',sansEchauf:true,items:[{e:'zone2',libre:'35 à 45 minutes à allure de conversation'}]};
  const P=[];
  for(let w=1;w<=12;w++){
@@ -224,7 +224,7 @@ function anaisPlan(){
    {e:'tirageNombril',s:dech?2:3,r:[8,8],rep:90,bande:true,tempo:x.tempo,m:x.bande}]};
   const B={k:'B',t:'Résistance et HIIT',lab:'Séance B',items:[
    {e:'sdtLeger',s:dech?2:3,r:[x.leg[0],x.leg[0]],rep:60,ch:true,pct:x.leg[1],base:'sdt3',tempo:'2-0-2',m:'Barre au sol'},
-   {e:'hiit',hiit:{tours:dech?4:x.tours,on:40,off:20,ex:['box','swing']},ch:true,rep:0,m:'Box de 30 à 40 cm, kettlebell'}]};
+   {e:'hiit',hiit:{tours:dech?8:x.tours,on:dech?40:x.on,off:dech?20:60-x.on,ex:['box','swing']},ch:true,rep:0,m:'Box de 30 à 40 cm, kettlebell'}]};
   if(dech){const note='Semaine allégée : mêmes charges, moins de séries. Puis l’audit.';A.note=note;B.note=note}
   if(w===5||w===9){const note='Nouveau bloc : les pourcentages montent. La séance guidée recalcule tes charges avec ton dernier audit.';A.note=note;B.note=note}
   if(w===12){P.push({w:12,phase:'Bilan',rir:'—',seances:[Object.assign({},Z),{k:'T',t:'Audit final',lab:'Audit final',test:true,q:'fin',items:[]}]});continue}

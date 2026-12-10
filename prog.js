@@ -187,7 +187,7 @@ function seance(w,k){
   h+='<details><summary>Comment faire</summary><ul class="list">'+e.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul><p><b>Repère :</b> '+esc(e.r)+'</p></details>';
   if(x.libre){var d=C[i]&&C[i][0];h+='<p class="tg">'+esc(x.libre)+'</p><div class="set chr'+(d?' done':'')+'"><i>✓</i><span>'+(d?'Fait':'À faire')+'</span><button type="button" data-libre="'+i+'">'+(d?'Fait ✓':'C’est fait')+'</button></div></div>';return}
   if(x.hiit){var H=x.hiit,hd=C[i]&&C[i][0],hh=S.hist[x.e];
-   h+='<p class="tg">'+H.tours+' tours : '+H.on+' s '+esc(EX[H.ex[0]].n.toLowerCase())+', '+H.off+' s de repos, '+H.on+' s '+esc(EX[H.ex[1]].n.toLowerCase())+', '+H.off+' s de repos</p>';
+   h+='<p class="tg">'+H.tours+' tours en alternance ('+(H.tours/2)+' '+esc(EX[H.ex[0]].n.toLowerCase())+', '+(H.tours/2)+' '+esc(EX[H.ex[1]].n.toLowerCase())+') · '+H.on+' s d’effort, '+H.off+' s de repos · '+H.tours+' min</p>';
    if(hh)h+='<p class="last">Dernière fois (semaine '+hh.w+') : '+hh.sets[0][1]+' tours, kettlebell '+hh.sets[0][0]+' kg</p>';
    h+='<div class="set hiit'+(hd?' done':'')+'"><label><input inputmode="decimal" type="number" step="1" min="0" placeholder="kg" aria-label="Charge de la kettlebell" id="kgh'+i+'" value="'+esc(hd?hd[0]:hh?hh.sets[0][0]:'')+'">kg</label><span>'+(hd?'Fait ✓':'Kettlebell')+'</span><button type="button" data-hiit="'+i+'">'+(hd?'Refaire':'Lancer le HIIT')+'</button></div></div>';return}
   var chr=!!(x.sec||x.chrono),sec=chr?secCible(x):0,vis=visee(x);
@@ -268,7 +268,7 @@ app.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
   if(F.ok){S.start=S.start||{};S.start[F.e]=F.kg;save()}
   seance(w8,k8);var e8=document.getElementById('x'+a[0]);if(e8)e8.scrollIntoView({block:'start'})}
  else if((a=b.getAttribute('data-hiit'))!=null){var wh=+app.dataset.w,kh=app.dataset.k,ih=+a,xh=se(wh,kh).items[ih],H=xh.hiit,kgv=(document.getElementById('kgh'+ih).value||'').replace(',','.'),st=[];
-  for(var t=1;t<=H.tours;t++)for(var q2=0;q2<2;q2++){st.push({go:1,n:EX[H.ex[q2]].n,t:t,sec:H.on});if(!(t===H.tours&&q2===1))st.push({go:0,n:'Repos',t:t,sec:H.off})}
+  for(var t=1;t<=H.tours;t++){st.push({go:1,n:EX[H.ex[(t-1)%2]].n,t:t,sec:H.on});if(t<H.tours)st.push({go:0,n:'Repos',t:t,sec:H.off})}
   var run=function(m){if(m>=st.length){var Ch=S.carnet[key(wh,kh)]=S.carnet[key(wh,kh)]||{};Ch[ih]=[[kgv===''?0:+kgv,H.tours]];save();seance(wh,kh);return}
    var z2=st[m],nx=st[m+1];chrono({kind:z2.go?'Tour '+z2.t+' sur '+H.tours:'Repos',name:z2.n,sec:z2.sec,go:!!z2.go,next:nx?'Ensuite : '+nx.n:'Dernier effort !',done:function(){run(m+1)}})};
   run(0)}

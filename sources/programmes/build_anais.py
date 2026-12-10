@@ -240,13 +240,13 @@ def pages(g):
     need(260, 'TIRAGE ET HIIT', 'LE HIIT BOX ET SWING', 'Séance B')
     if st['y'] > 140:
         section(st['y'], 'LE HIIT BOX ET SWING', 'Séance B'); st['y'] += 36
-    stat_cards(st['y'], [('40 S', "d'effort"), ('20 S', 'de repos'), ('6 À 8', 'tours'), ('12 MIN', 'au bloc 1')], dark=True)
+    stat_cards(st['y'], [('1 TOUR', '= 1 effort'), ('40 S', "d'effort, 20 s de repos"), ('10 À 12', 'tours'), ('10 À 12', 'minutes')], dark=True)
     st['y'] += 74
-    p("Un tour : <b>40 s de montée-descente sur box, 20 s de repos, 40 s de swing kettlebell, 20 s de repos.</b> 6 tours au bloc 1, 7 au bloc 2, 8 au bloc 3 ; 4 tours les semaines allégées. La séance guidée enchaîne les tours et bipe à chaque changement.")
+    p("<b>Un tour, c'est un effort : 40 s de travail, puis 20 s de repos.</b> Les tours alternent box et swing. Tu pars de tes 8 tours actuels : 10 tours au bloc 1, 12 au bloc 2, puis 12 tours en 45 s d'effort et 15 s de repos au bloc 3 ; 8 tours les semaines allégées. Si 12 tours deviennent faciles, on monte la kettlebell plutôt que d'ajouter des tours. La séance guidée enchaîne les tours et bipe à chaque changement.")
     st['y'] += bullets(MX, st['y'], CW, [
         "<b>Box</b> de 30 à 40 cm : pied entier posé, on redescend sans sauter, on alterne la jambe qui monte.",
         "<b>Swing à la russe</b> : la kettlebell monte à hauteur de poitrine, pas au-dessus de la tête. Ce sont les hanches qui propulsent.",
-        "<b>Kettlebell</b> : commence entre 8 et 12 kg, et ajuste après le premier tour. Si le dos s'arrondit en bas du swing, pose-la."], size=10.5) + 10
+        "<b>Kettlebell</b> : garde ton poids actuel au bloc 1 ; la séance guidée le note pour suivre tes progrès. Si le dos s'arrondit en bas du swing, pose-la."], size=10.5) + 10
 
     # ---------------------------------------------------------- 7 · les trois blocs
     def bloc_page(Wk, ph, a, z, intro):
@@ -276,9 +276,9 @@ def pages(g):
         x, hx = B['items'][0], B['items'][1]
         table([0.3, 0.2, 0.36, 0.14], ['Exercice', 'Séries × rép.', 'Charge', 'Repos'], [
             [b(EX[x['e']]['n']), '%d × %d' % (x['s'], x['r'][0]), '%d à %d %% du max, tempo %s' % (x['pct'][0], x['pct'][1], x['tempo']), dur(x['rep'])],
-            ['HIIT box et swing', '%d tours' % hx['hiit']['tours'], '40 s effort, 20 s repos ; kettlebell', '—']], size=10)
+            ['HIIT box et swing', '%d tours (%d box, %d swing)' % (hx['hiit']['tours'], hx['hiit']['tours'] // 2, hx['hiit']['tours'] // 2), '%d s effort, %d s repos, en alternance' % (hx['hiit']['on'], hx['hiit']['off']), '—']], size=10)
 
-    bloc_page(W1, 'FONDATION', 1, 4, "Apprendre le geste et installer les charges : 4 × 5 au soulevé de terre, entre 65 et 75 % de ton max. <b>Semaine 4 allégée</b> : mêmes charges, une série de moins (3 × 5, rowing et tirage 2 séries, soulevé léger 2 × 12, HIIT 4 tours), puis l'audit.")
+    bloc_page(W1, 'FONDATION', 1, 4, "Apprendre le geste et installer les charges : 4 × 5 au soulevé de terre, entre 65 et 75 % de ton max. <b>Semaine 4 allégée</b> : mêmes charges, une série de moins (3 × 5, rowing et tirage 2 séries, soulevé léger 2 × 12, HIIT 8 tours), puis l'audit.")
     bloc_page(W5, 'CHARGE', 5, 8, "Plus lourd, moins de répétitions : 4 × 4 entre 75 et 85 %. Le tirage passe au tempo 1-0-4. <b>Semaine 8 allégée</b> puis audit, comme en semaine 4.")
     bloc_page(W9, 'CONSOLIDATION', 9, 12, "Les charges les plus lourdes du programme : 4 × 3 entre 80 et 88 %. Le tirage alterne les deux tempos, avec la bande la plus forte. <b>Semaine 12</b> : la course, puis l'audit final.")
 
