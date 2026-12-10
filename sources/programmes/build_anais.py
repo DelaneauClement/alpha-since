@@ -161,7 +161,7 @@ def pages(g):
         ['Tirage élastique', 'Bande la plus légère, tempo 2-0-2, arrêt à la première perte de technique.', 'Le nombre de répétitions propres, la couleur de la bande'],
         ['Gainage', 'Planche ventrale tenue.', 'Le temps, en secondes'],
         ['Course zone 2', '20 minutes en pouvant parler par phrases.', 'La fréquence cardiaque moyenne, si tu as une montre'],
-        ['Mobilité', 'Squat profond et charnière de hanche, bâton sur la nuque.', 'La position atteinte, avec ou sans gêne']], size=10)
+        ['Mobilité', 'Squat profond et RDL à vide, bâton sur la nuque.', 'La position atteinte, avec ou sans gêne']], size=10)
     need(160)
     section(st['y'] + 4, 'À CHAQUE AUDIT'); st['y'] += 40
     st['y'] += bullets(MX, st['y'], CW, [
@@ -190,7 +190,7 @@ def pages(g):
         ['Lundi', 'A · Force', 'Soulevé de terre lourd, rowing un bras sur banc, tirage élastique au nombril', '45 min environ'],
         ['Mercredi', 'Course zone 2', 'Endurance de base, sans te mettre dans le rouge', '35 à 45 min'],
         ['Vendredi', 'B · Résistance et HIIT', 'Soulevé de terre léger, HIIT box et swing', '35 min environ']], size=10)
-    p("La séance A suit un jour de repos complet. Tu peux décaler les jours, à condition de garder au moins un jour entre A et B.", size=10, color=OLIVE)
+    p("La séance A suit un jour de repos complet ; garde au moins un jour entre A et B. Échauffement et retour au calme à chaque séance A et B : la course a les siens.", size=10, color=OLIVE)
     bw2 = (CW - 10) / 2
     he = bullets(0, 0, bw2 - 32, [b(x) for x in PG['echauffement']], size=9.5, draw=False)
     hc = bullets(0, 0, bw2 - 32, [b(x) for x in PG['calme']], size=9.5, draw=False)
@@ -202,7 +202,6 @@ def pages(g):
     bullets(MX + 16, st['y'] + 36, bw2 - 32, [b(x) for x in PG['echauffement']], size=9.5)
     bullets(MX + bw2 + 26, st['y'] + 36, bw2 - 32, [b(x) for x in PG['calme']], size=9.5)
     st['y'] += hh + 10
-    p("Échauffement et retour au calme à chaque séance A et B. Pour la course, la mise en route et le retour au calme sont dans la séance elle-même.", size=10, color=OLIVE)
 
     # ---------------------------------------------------------- 5 · les exercices
     used = ['sdt', 'rowBanc', 'tirageNombril', 'box', 'swing']
