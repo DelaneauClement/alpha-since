@@ -160,3 +160,8 @@ Mis à jour le 12 octobre 2026. À lire avant toute modification du site alpha-s
 - Variable Vercel BREVO_API_KEY (secrète, Production uniquement, clé restreinte : e-mails transactionnels + contacts ; expire oct. 2027 ou après 90 jours sans usage). Optionnel : SENDER_EMAIL (après authentification d'alphasince.fr dans Brevo), BREVO_LIST_ID.
 - Bilans Kids, Ado, Espoir : encore en messagerie préremplie.
 - Testé en réel le 15/10 : bilan reçu, contact ajouté à la liste.
+
+## Conseils par situation et Bibliothèque (30 décembre 2026)
+- `reprise.js` : en haut de `/conseils`, bloc « Je reprends après… » (table `RAYONS` : une ligne par situation, article déjà publié obligatoire). La page garde son titre « Conseils », choix de Clément.
+- `bibliotheque.js` : page `/bibliotheque` (`Bibliotheque.html`), le lexique : `MVTS` (mouvements) et `MOTS` (vocabulaire). Liens posés dans le menu, le pied de page et sur `/conseils`.
+- `biblio-figures.js` : démonstrations animées en SVG (aucun fichier vidéo). Un mouvement = quelques poses clés ; coudes et genoux sont calculés. Bouton Pause, et arrêt par défaut si le visiteur a demandé moins d'animations.
