@@ -4,7 +4,7 @@
 const OLD='https://alpha-since.vercel.app';
 const die=m=>{console.error('SEO',m);process.exit(1)};
 const TITRES={
- 'Main.dc.html':['Maniques de musculation et bilan sportif gratuit | Alpha Since','Maniques de musculation en cuir retourné, bilan sportif gratuit et conseils pour reprendre le sport à ton niveau. Expédié depuis l’Aveyron.'],
+ 'Main.dc.html':['Reprendre le sport à ton niveau, bilan gratuit | Alpha Since','Après une pause, une blessure ou un bébé : fais ton bilan sportif gratuit en 5 minutes et repars à ton niveau. Conseils, programmes et maniques de musculation.'],
  'Bilan.html':['Bilan sportif gratuit : ton programme en 5 min | Alpha Since'],
  'Outils.dc.html':['Outils gratuits : charge max, chrono, sommeil | Alpha Since'],
  'Suivi.dc.html':['Coaching sportif personnalisé, sans engagement | Alpha Since'],
